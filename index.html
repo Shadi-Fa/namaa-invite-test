@@ -445,12 +445,17 @@ window.NAMAA_INVITE = {
 
     /* التشغيل التلقائي: المتصفحات تمنع الصوت قبل أول لمسة من الزائر (سياسة عامة لا يمكن تجاوزها).
      * لذلك: (١) نحاول التشغيل فور انتهاء شاشة الافتتاح، (٢) وإن رُفض نشغّل عند أول لمسة في أي مكان. */
-    const ACTIVATION = ['pointerdown', 'touchend', 'keydown'];
+    // على شاشات اللمس يُعتبر التفاعل "حقيقياً" عند رفع الإصبع (touchend/pointerup) لا عند الضغط،
+    // لذلك نستمع لرفع الإصبع، ونبقى نستمع حتى ينجح التشغيل فعلاً.
+    const ACTIVATION = ['touchend', 'pointerup', 'click', 'keydown'];
+    let trying = false;
     function onFirstTouch(e) {
-      if (btn.contains(e.target)) return;               // زر ♪ له منطقه الخاص
-      ACTIVATION.forEach((t) => removeEventListener(t, onFirstTouch, true));
-      if (!userPaused && !playing) play();
+      if (btn.contains(e.target) || trying) return;    // زر ♪ له منطقه الخاص
+      if (userPaused || playing) { stopListening(); return; }
+      trying = true;
+      play().then((ok) => { trying = false; if (ok) stopListening(); });
     }
+    function stopListening() { ACTIVATION.forEach((t) => removeEventListener(t, onFirstTouch, true)); }
     ACTIVATION.forEach((t) => addEventListener(t, onFirstTouch, { capture: true, passive: true }));
     function autoplay() {
       if (userPaused || playing) return;
