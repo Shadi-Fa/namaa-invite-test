@@ -15,7 +15,7 @@ window.NAMAA_INVITE = {
   eventTitle: "حفل عشاء شركة نماء للاستثمار القابضة",
   eventStart: "2026-12-20T20:00:00+03:00",
   eventEnd: "2026-12-20T23:00:00+03:00",
-  location: "قاعة المتنبي - فندق الداماروز - دمشق",
+  location: "قاعة المتنبي - فندق داماروز - دمشق",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=%D9%81%D9%86%D8%AF%D9%82%20%D8%A7%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%D9%88%D8%B2%20%D8%AF%D9%85%D8%B4%D9%82",
   whatsapp: "963987555134",
 
